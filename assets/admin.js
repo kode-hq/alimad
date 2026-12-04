@@ -8,6 +8,9 @@ const state = { products: [], posts: [], banners: [], orders: [] };
 
 /* ---------- auth ---------- */
 onAuthStateChanged(auth, u => {
+  // Only the store owner's email/password account counts. Anonymous sessions
+  // (shared with the Kode app on this origin) are signed out.
+  if (u && u.isAnonymous) { signOut(auth); return; }
   $('loginView').classList.toggle('hidden', !!u);
   $('panelView').classList.toggle('hidden', !u);
   if (u) { $('whoami').textContent = u.email; refreshAll(); }
