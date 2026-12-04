@@ -1,1 +1,23 @@
-<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta http-equiv="refresh" content="0;url=./"><title>مكتب العماد</title></head><body style="font-family:sans-serif;text-align:center;padding:4rem"><p>جاري التحويل إلى <a href="./">المتجر</a>…</p></body></html>
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>مكتب العماد</title>
+<script>
+// Extensionless routing for GitHub Pages: /alimad/admin -> /alimad/admin.html
+(function () {
+  var known = ['admin'];
+  var path = window.location.pathname;
+  var m = path.match(/^\/alimad\/([^\/.]+)\/?$/);
+  if (m && known.indexOf(m[1]) !== -1) {
+    window.location.replace('/alimad/' + m[1] + '.html' + window.location.search + window.location.hash);
+  } else {
+    window.location.replace('/alimad/' + window.location.search + window.location.hash);
+  }
+})();
+</script>
+</head>
+<body style="font-family:sans-serif;text-align:center;padding:4rem">
+<p>جاري التحويل إلى <a href="./">المتجر</a>…</p>
+</body>
+</html>
