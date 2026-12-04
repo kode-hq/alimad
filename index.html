@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مكتب العماد | مستلزمات طبية ومستحضرات تجميل</title>
+<meta name="description" content="مكتب العماد — Al-Imad Office. تسوّق مستلزمات طبية ومستحضرات تجميل أصلية بأسعار ممتازة، مع الدفع عند الاستلام.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./assets/styles.css">
+<link rel="icon" type="image/png" sizes="32x32" href="./assets/favicon-32.png">
+<link rel="apple-touch-icon" href="./assets/favicon-180.png">
+<meta name="theme-color" content="#1b4f6a">
+<meta property="og:title" content="مكتب العماد | مستلزمات طبية ومستحضرات تجميل">
+<meta property="og:description" content="منتجات طبية وكوزمتكس أصلية — اطلب أونلاين وادفع عند الاستلام.">
+<meta property="og:image" content="./assets/logo.jpg">
+</head>
+<body>
+
+<div class="announce hidden" id="announce"></div>
+
+<header class="site">
+  <div class="wrap hd">
+    <a class="logo" href="./">
+      <img src="./assets/logo.jpg" alt="مكتب العماد">
+      <span class="t"><b>مكتب العماد</b><span>Medical Supplies &amp; Cosmetics</span></span>
+    </a>
+    <div class="search">
+      <input id="searchInput" type="search" placeholder="ابحث عن منتج…">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+    </div>
+    <button class="cartbtn" id="cartOpen">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="20" r="1.6"/><circle cx="17" cy="20" r="1.6"/><path d="M3 4h2l2.4 12h9.8l2-8H7"/></svg>
+      السلة <span class="n" id="cartCount">0</span>
+    </button>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero" id="hero">
+    <div class="banners" id="banners"><div class="banner-slide on"><div class="txt">
+      <small>مكتب العماد</small>
+      <h2>مستلزمات طبية ومستحضرات تجميل أصلية</h2>
+      <p>اطلب أونلاين بسهولة — والدفع عند الاستلام أو بتحويل إنستاباي.</p>
+      <a class="cta" href="#shop">تسوّق الآن</a>
+    </div></div></div>
+  </section>
+
+  <div class="cats" id="cats"></div>
+
+  <section id="shop">
+    <div class="sec-title"><h2 id="shopTitle">كل المنتجات</h2><span class="line"></span></div>
+    <div class="grid" id="grid"></div>
+    <p id="emptyShop" class="hidden" style="text-align:center;color:var(--mut);padding:2rem">لا توجد منتجات مطابقة.</p>
+  </section>
+
+  <section id="postsSec">
+    <div class="sec-title"><h2>من المدونة</h2><span class="line"></span></div>
+    <div class="posts" id="posts"></div>
+  </section>
+
+  <section id="postView" class="hidden"></section>
+
+</main>
+
+<footer>
+  <div class="wrap cols">
+    <div>
+      <h4>مكتب العماد</h4>
+      <p id="footAbout">مستلزمات طبية ومستحضرات تجميل أصلية بأسعار منافسة، وخدمة عملاء تهتم بيك.</p>
+    </div>
+    <div>
+      <h4>تواصل معنا</h4>
+      <p id="footContact"></p>
+    </div>
+    <div>
+      <h4>معلومات</h4>
+      <p>الدفع: عند الاستلام أو تحويل إنستاباي / بنكي<br>التوصيل داخل مصر</p>
+    </div>
+  </div>
+  <div class="copy">© <span id="year"></span> مكتب العماد — جميع الحقوق محفوظة</div>
+</footer>
+
+<!-- cart drawer -->
+<div class="overlay" id="overlay"></div>
+<aside class="drawer" id="drawer">
+  <div class="dhead"><h3>سلة المشتريات</h3><button id="cartClose" style="font-size:1.4rem">✕</button></div>
+  <div class="items" id="cartItems"></div>
+  <div class="dfoot">
+    <div class="totrow"><span>المنتجات</span><span id="subTotal">0 ج.م</span></div>
+    <div class="totrow"><span>التوصيل</span><span id="delFee">—</span></div>
+    <div class="totrow grand"><span>الإجمالي</span><span id="grandTotal">0 ج.م</span></div>
+    <button class="btn" id="checkoutBtn">إتمام الطلب</button>
+  </div>
+</aside>
+
+<!-- checkout modal -->
+<div class="modal hidden" id="checkoutModal">
+  <div class="box">
+    <h3>إتمام الطلب</h3>
+    <div id="coForm">
+      <div class="frow"><label>الاسم بالكامل *</label><input id="coName" placeholder="مثال: أحمد محمد"></div>
+      <div class="frow"><label>رقم الموبايل *</label><input id="coPhone" inputmode="tel" placeholder="01xxxxxxxxx"></div>
+      <div class="frow"><label>العنوان بالتفصيل *</label><textarea id="coAddr" rows="2" placeholder="المحافظة – المدينة – الشارع – رقم العقار"></textarea></div>
+      <div class="frow"><label>ملاحظات (اختياري)</label><input id="coNotes" placeholder="أي تفاصيل إضافية عن الطلب"></div>
+      <div class="frow"><label>طريقة الدفع *</label>
+        <label class="payopt sel" id="poCod"><input type="radio" name="pay" value="cod" checked>
+          <span><b>الدفع عند الاستلام</b><small>ادفع كاش لمندوب التوصيل عند وصول الطلب.</small></span></label>
+        <label class="payopt" id="poInsta"><input type="radio" name="pay" value="instapay">
+          <span><b>تحويل إنستاباي / بنكي</b><small id="instaHint">حوّل قيمة الطلب وأرسل صورة التحويل على واتساب.</small></span></label>
+        <div class="instanote hidden" id="instaNote"></div>
+      </div>
+      <button class="btn" id="placeOrder">تأكيد الطلب</button>
+      <button class="btn ghost" id="coCancel" style="margin-top:.5rem">رجوع</button>
+    </div>
+    <div id="coDone" class="hidden" style="text-align:center">
+      <div style="font-size:3rem">✅</div>
+      <h3>تم استلام طلبك!</h3>
+      <p style="color:var(--mut);margin:.6rem 0">رقم الطلب: <b id="orderNo" style="color:var(--blue-d)"></b><br>هنتواصل معاك على رقم الموبايل لتأكيد الطلب والتوصيل.</p>
+      <a class="btn blue" id="waConfirm" target="_blank" rel="noopener">تأكيد أسرع عبر واتساب</a>
+      <button class="btn ghost" id="coBack" style="margin-top:.5rem">متابعة التسوق</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script type="module" src="./assets/app.js"></script>
+</body>
+</html>

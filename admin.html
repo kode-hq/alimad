@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>لوحة التحكم | مكتب العماد</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./assets/styles.css">
+<link rel="icon" type="image/png" sizes="32x32" href="./assets/favicon-32.png">
+</head>
+<body>
+<div class="wrap">
+
+  <div id="loginView">
+    <div class="loginbox">
+      <img src="./assets/logo.jpg" alt="">
+      <h2>لوحة تحكم المتجر</h2>
+      <div id="loginErr" class="err hidden"></div>
+      <div class="frow"><label>البريد الإلكتروني</label><input id="liEmail" type="email" dir="ltr"></div>
+      <div class="frow"><label>كلمة المرور</label><input id="liPass" type="password" dir="ltr"></div>
+      <button class="btn blue" id="loginBtn">دخول</button>
+      <p style="text-align:center;margin-top:.8rem"><a href="./" style="font-size:.85rem">← رجوع للمتجر</a></p>
+    </div>
+  </div>
+
+  <div id="panelView" class="hidden">
+    <div class="topbar">
+      <a class="logo" href="./" style="display:flex;align-items:center;gap:8px"><img src="./assets/logo.jpg" style="height:40px"><b>لوحة التحكم</b></a>
+      <div><span class="who" id="whoami"></span> <button class="actbtn red" id="logoutBtn">خروج</button></div>
+    </div>
+
+    <div class="stat-grid">
+      <div class="stat"><b id="stProducts">0</b><span>منتج</span></div>
+      <div class="stat"><b id="stOrders">0</b><span>طلب</span></div>
+      <div class="stat"><b id="stNewOrders">0</b><span>طلب جديد</span></div>
+      <div class="stat"><b id="stPosts">0</b><span>منشور</span></div>
+    </div>
+
+    <nav class="adm-nav">
+      <button data-tab="orders" class="on">الطلبات</button>
+      <button data-tab="products">المنتجات</button>
+      <button data-tab="posts">المنشورات</button>
+      <button data-tab="banners">الإعلانات (البانرات)</button>
+      <button data-tab="settings">إعدادات المتجر</button>
+    </nav>
+
+    <section id="tab-orders">
+      <table class="tbl"><thead><tr><th>الطلب</th><th>العميل</th><th>الإجمالي</th><th>الدفع</th><th>الحالة</th><th></th></tr></thead><tbody id="ordersBody"></tbody></table>
+      <p id="noOrders" class="hidden" style="text-align:center;color:var(--mut);padding:1.4rem">لا توجد طلبات بعد.</p>
+    </section>
+
+    <section id="tab-products" class="hidden">
+      <p style="margin-bottom:.7rem"><button class="btn" style="width:auto;padding:.5rem 1.4rem" id="addProduct">+ منتج جديد</button>
+      <button class="btn ghost" style="width:auto;padding:.5rem 1.4rem" id="seedBtn">إضافة منتجات تجريبية</button></p>
+      <table class="tbl"><thead><tr><th></th><th>الاسم</th><th>القسم</th><th>السعر</th><th>المخزون</th><th>ظاهر</th><th></th></tr></thead><tbody id="productsBody"></tbody></table>
+    </section>
+
+    <section id="tab-posts" class="hidden">
+      <p style="margin-bottom:.7rem"><button class="btn" style="width:auto;padding:.5rem 1.4rem" id="addPost">+ منشور جديد</button></p>
+      <table class="tbl"><thead><tr><th>العنوان</th><th>التاريخ</th><th>منشور</th><th></th></tr></thead><tbody id="postsBody"></tbody></table>
+    </section>
+
+    <section id="tab-banners" class="hidden">
+      <p style="margin-bottom:.7rem"><button class="btn" style="width:auto;padding:.5rem 1.4rem" id="addBanner">+ بانر جديد</button></p>
+      <table class="tbl"><thead><tr><th>العنوان</th><th>النص</th><th>مفعّل</th><th></th></tr></thead><tbody id="bannersBody"></tbody></table>
+    </section>
+
+    <section id="tab-settings" class="hidden" style="max-width:560px">
+      <div class="frow"><label>شريط الإعلان أعلى الموقع (اتركه فارغًا لإخفائه)</label><input id="sAnnouncement" placeholder="مثال: شحن مجاني للطلبات فوق 1000 ج.م"></div>
+      <div class="frow"><label>رقم الموبايل</label><input id="sPhone" dir="ltr" placeholder="01xxxxxxxxx"></div>
+      <div class="frow"><label>رقم واتساب (بكود الدولة، مثال 2010xxxxxxxx)</label><input id="sWhatsapp" dir="ltr" placeholder="2010xxxxxxxx"></div>
+      <div class="frow"><label>حساب إنستاباي / بيانات التحويل</label><input id="sInstapay" placeholder="مثال: store@instapay أو رقم محفظة"></div>
+      <div class="frow"><label>مصاريف التوصيل (ج.م) — 0 يعني "حسب المنطقة"</label><input id="sDeliveryFee" type="number" min="0" dir="ltr"></div>
+      <div class="frow"><label>العنوان</label><input id="sAddress" placeholder="المدينة – الشارع"></div>
+      <div class="frow"><label>نبذة قصيرة (تظهر أسفل الموقع)</label><textarea id="sAbout" rows="2"></textarea></div>
+      <button class="btn blue" id="saveSettings" style="width:auto;padding:.55rem 2rem">حفظ الإعدادات</button>
+    </section>
+  </div>
+</div>
+
+<!-- edit modal -->
+<div class="modal hidden" id="editModal">
+  <div class="box">
+    <h3 id="emTitle">تعديل</h3>
+    <div id="emFields"></div>
+    <button class="btn" id="emSave">حفظ</button>
+    <button class="btn ghost" id="emCancel" style="margin-top:.5rem">إلغاء</button>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+<script type="module" src="./assets/admin.js"></script>
+</body>
+</html>
