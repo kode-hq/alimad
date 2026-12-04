@@ -121,7 +121,6 @@ function renderProducts() {
 }
 $('addProduct').onclick = () => openEditor('منتج جديد', C.products, null, P_FIELDS, { active:true, stock:10 });
 $('seedBtn').onclick = async () => {
-  if (!confirm('إضافة مجموعة منتجات تجريبية؟ (تقدر تعدلها أو تحذفها بعدين)')) return;
   const seed = [
     { name:'ترمومتر ديجيتال', category:'مستلزمات طبية', price:120, oldPrice:150, stock:25, badge:'الأكثر مبيعًا', desc:'ترمومتر ديجيتال سريع القياس مع شاشة واضحة وجرس تنبيه.' },
     { name:'جهاز قياس ضغط الدم', category:'مستلزمات طبية', price:950, stock:8, desc:'جهاز قياس ضغط دم أوتوماتيك للذراع مع ذاكرة للقراءات.' },
